@@ -1,0 +1,25 @@
+# dépendances
+node_modules/
+
+# build Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# assets générés par scripts/copy-assets.mjs
+public/pdfjs/
+public/fonts/
+
+# émulateur Cloudflare (wrangler pages dev)
+.wrangler/
+
+# tests
+test-results/
+playwright-report/
+coverage/
+
+# divers
+.DS_Store
+*.log
+.env*.local

@@ -1,0 +1,239 @@
+@import 'tailwindcss';
+
+/*
+ * Design system PDFCheck
+ * — Fonds blancs et gris très clairs, textes bleu nuit (ink), accent violet.
+ * — Seules les couleurs définies ici existent : la palette par défaut de Tailwind est désactivée
+ *   pour garantir la cohérence visuelle.
+ */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Bleu nuit : textes, titres, surfaces sombres */
+  --color-ink-950: #060c22;
+  --color-ink-900: #0b1433;
+  --color-ink-800: #17204a;
+  --color-ink-700: #29345f;
+  --color-ink-600: #434f7a;
+  --color-ink-500: #5f6a91;
+  --color-ink-400: #8a92b2;
+  --color-ink-300: #b8bed3;
+  --color-ink-200: #dce0eb;
+  --color-ink-150: #e7eaf2;
+  --color-ink-100: #eef0f6;
+  --color-ink-50: #f6f7fb;
+  --color-ink-25: #fafbfd;
+
+  /* Violet : couleur d'accent */
+  --color-accent-50: #f5f2ff;
+  --color-accent-100: #ece6ff;
+  --color-accent-200: #dad0ff;
+  --color-accent-300: #bfaeff;
+  --color-accent-400: #9f86fc;
+  --color-accent-500: #8260f6;
+  --color-accent-600: #6d44ec;
+  --color-accent-700: #5b34d2;
+  --color-accent-800: #4a2baa;
+  --color-accent-900: #3c2687;
+
+  /* Sévérités (toujours accompagnées d'une icône et d'un libellé) */
+  --color-critical-50: #fef3f2;
+  --color-critical-200: #fecdca;
+  --color-critical-500: #d92d20;
+  --color-critical-700: #b42318;
+  --color-warning-50: #fffaeb;
+  --color-warning-200: #fedf89;
+  --color-warning-500: #dc6803;
+  --color-warning-700: #b54708;
+  --color-info-50: #eff8ff;
+  --color-info-200: #b2ddff;
+  --color-info-500: #2e90fa;
+  --color-info-700: #175cd3;
+  --color-pass-50: #ecfdf3;
+  --color-pass-200: #abefc6;
+  --color-pass-500: #17b26a;
+  --color-pass-700: #067647;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display:
+    var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(11 20 51 / 0.05);
+  --shadow-card: 0 1px 2px rgb(11 20 51 / 0.04), 0 4px 18px -6px rgb(11 20 51 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(11 20 51 / 0.04), 0 16px 40px -12px rgb(11 20 51 / 0.16);
+  --shadow-glow: 0 0 0 4px rgb(109 68 236 / 0.12), 0 18px 48px -16px rgb(109 68 236 / 0.35);
+  --shadow-button: 0 1px 2px rgb(11 20 51 / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.12);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-fade-up: fade-up 0.7s var(--ease-out-soft) both;
+  --animate-fade-in: fade-in 0.5s ease-out both;
+  --animate-scale-in: scale-in 0.35s var(--ease-out-soft) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes shimmer {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    interpolate-size: allow-keywords;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink-900 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-balance text-ink-900;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-accent-100 text-ink-900;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent-600;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  summary {
+    cursor: pointer;
+  }
+
+  /* FAQ : ouverture animée des <details> (navigateurs récents, sinon ouverture instantanée) */
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.3s var(--ease-out-soft),
+      content-visibility 0.3s allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* Fond de la section hero : halo violet discret + grille estompée */
+@utility bg-hero {
+  background:
+    radial-gradient(60% 55% at 50% 0%, rgb(109 68 236 / 0.13) 0%, rgb(109 68 236 / 0) 70%),
+    radial-gradient(40% 40% at 85% 20%, rgb(130 96 246 / 0.08) 0%, rgb(130 96 246 / 0) 70%),
+    linear-gradient(180deg, var(--color-ink-25) 0%, var(--color-white) 100%);
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(11 20 51 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(11 20 51 / 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(70% 60% at 50% 0%, #000 30%, transparent 100%);
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-accent-700) 0%,
+    var(--color-accent-500) 100%
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-dropzone {
+  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='12' ry='12' stroke='%23B8BED3FF' stroke-width='2' stroke-dasharray='8%2c 8' stroke-linecap='round'/%3e%3c/svg%3e");
+}
+
+@utility bg-dropzone-active {
+  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='12' ry='12' stroke='%236D44ECFF' stroke-width='2' stroke-dasharray='8%2c 8' stroke-linecap='round'/%3e%3c/svg%3e");
+}
+
+/* Apparition au défilement : amélioration progressive (navigateurs compatibles uniquement) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

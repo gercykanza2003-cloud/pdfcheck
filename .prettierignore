@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+.next
+out
+public/pdfjs
+playwright-report
+test-results
+next-env.d.ts

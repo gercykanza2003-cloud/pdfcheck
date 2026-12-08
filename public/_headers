@@ -1,0 +1,29 @@
+# En-têtes HTTP appliqués par l'hébergeur (Cloudflare Pages / Netlify) et par scripts/serve-out.mjs.
+# connect-src 'self' : le navigateur refuse toute connexion vers un domaine tiers.
+# Ne pas assouplir cette politique sans décision documentée (voir CLAUDE.md).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/pdfjs/*
+  Cache-Control: public, max-age=604800
+
+/fonts/*
+  Cache-Control: public, max-age=604800
+
+# Données de navigation de Next.js (charges utiles RSC « *.txt ») : fichiers techniques, hors index.
+# robots.txt est aussi concerné, sans effet sur sa lecture par les robots.
+/*.txt
+  X-Robots-Tag: noindex
+
+# Image de partage générée au build : fichier sans extension, son type doit être déclaré.
+/opengraph-image
+  Content-Type: image/png
+  Cache-Control: public, max-age=86400
