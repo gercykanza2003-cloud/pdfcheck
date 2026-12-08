@@ -46,7 +46,8 @@ pnpm dev          # copie les assets puis lance Next
 pnpm build        # export statique dans out/
 pnpm start        # sert out/ avec les en-têtes de production (CSP) — scripts/serve-out.mjs
 pnpm lint         # eslint .
-pnpm typecheck    # tsc --noEmit
+pnpm typecheck    # next typegen (next-env.d.ts et types des routes, absents d'un clone neuf)
+                  # puis tsc --noEmit
 pnpm test         # assets puis vitest run (unitaires, intégration PDF.js, rapport PDF, confidentialité,
                   # schéma Supabase sur PGlite)
 pnpm test:e2e     # playwright test --trace off (nécessite pnpm build au préalable)
