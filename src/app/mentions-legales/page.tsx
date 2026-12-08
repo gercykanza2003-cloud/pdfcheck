@@ -45,7 +45,8 @@ export default function LegalNoticePage() {
       <section>
         <h2>Hébergement</h2>
         <p>
-          Le site est hébergé par {legal.host.name}, {legal.host.address} (
+          Le site est hébergé par {legal.host.name}, {legal.host.address}, téléphone :{' '}
+          {legal.host.phone} (
           <a href={legal.host.website} target="_blank" rel="noopener noreferrer">
             {legal.host.website.replace('https://', '')}
           </a>

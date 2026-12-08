@@ -20,9 +20,13 @@ export const siteConfig = {
     host: {
       name: 'Cloudflare, Inc.',
       address: '101 Townsend St, San Francisco, CA 94107, États-Unis',
+      // Numéro publié par Cloudflare pour les questions juridiques (conditions d'utilisation, politique de
+      // confidentialité ; relevé le 8 décembre 2026). Le (888) 993-5273 de ses rapports annuels est un
+      // numéro vert américain, généralement injoignable depuis l'étranger.
+      phone: '+1 650 319 8930',
       website: 'https://www.cloudflare.com',
     },
-    lastUpdate: '2026-12-01',
+    lastUpdate: '2026-12-08',
   },
 } as const;
 
