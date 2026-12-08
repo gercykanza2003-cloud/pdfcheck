@@ -6,6 +6,8 @@ nécessaire en production : Cloudflare Pages sert simplement ces fichiers.
 
 ## Ce qui a été vérifié
 
+Avant la mise en ligne, depuis l'environnement de développement :
+
 | Vérification                                                                                      | Résultat |
 | ------------------------------------------------------------------------------------------------- | -------- |
 | Build depuis un clone ne contenant que les fichiers versionnés (`pnpm install --frozen-lockfile`) | ✅       |
@@ -15,10 +17,21 @@ nécessaire en production : Cloudflare Pages sert simplement ces fichiers.
 | Émulateur officiel `wrangler pages dev` (4.164.0) : URL sans `.html`, 404, en-têtes, types MIME   | ✅       |
 | Suite E2E complète exécutée contre cet émulateur : 69 tests réussis (1 ignoré par conception)     | ✅       |
 
-Points **non vérifiables depuis l'environnement de développement** (à contrôler lors du premier
-déploiement) : les libellés exacts du tableau de bord Cloudflare, les versions de Node.js et de pnpm
-installées par défaut dans l'image de build, et le comportement réel en production (l'émulateur reproduit la
-logique de service de Pages, mais ce n'est pas la production).
+En production sur <https://pdfcheck.pages.dev>, le 8 décembre 2026 (premier déploiement par l'intégration Git
+de Cloudflare Pages) :
+
+| Vérification                                                                                                         | Résultat |
+| -------------------------------------------------------------------------------------------------------------------- | -------- |
+| Toutes les routes du plan du site, `/rapport`, `robots.txt` et `/opengraph-image` (`image/png`) : statut 200         | ✅       |
+| Page inexistante : statut 404 ; worker PDF.js servi en `application/javascript`                                      | ✅       |
+| En-têtes de sécurité (CSP `connect-src 'self'`, `nosniff`, `DENY`, etc.) identiques à `public/_headers`              | ✅       |
+| `robots.txt`, plan du site (12 URL), URL canoniques et Open Graph en `https://pdfcheck.pages.dev`                    | ✅       |
+| Suite E2E complète contre la production (`E2E_BASE_URL`) : 242 tests réussis, 37 ignorés par conception, aucun échec | ✅       |
+
+Restent non vérifiables depuis l'environnement de développement : les libellés exacts du tableau de bord
+Cloudflare (ceux de l'étape 2 viennent de captures d'écran du 8 décembre 2026) et les versions de Node.js et
+de pnpm installées par défaut dans l'image de build (le projet les fixe avec `NODE_VERSION` et
+`PNPM_VERSION`).
 
 ## Prérequis
 
@@ -47,7 +60,10 @@ logique de service de Pages, mais ce n'est pas la production).
 
 1. Ouvrez <https://dash.cloudflare.com> puis **Workers & Pages** dans le menu.
 2. **Create** (ou _Create application_), puis l'onglet **Pages** : **Connect to Git** / _Import an existing Git
-   repository_. Si l'écran propose d'abord les Workers, cherchez le lien vers Pages.
+   repository_. Le tableau de bord met en avant les **Workers** : un écran _Set up your application_ avec un
+   champ _Deploy command_ (`npx wrangler deploy`) et sans champ de dossier de sortie appartient au parcours
+   Workers, qui ne convient pas ici. Revenez à l'écran _Make something new_ et suivez le lien **Continue to
+   Pages** (libellés observés le 8 décembre 2026).
 3. **Connect GitHub** : autorisez l'application GitHub de Cloudflare, de préférence sur **ce seul dépôt**.
 4. Sélectionnez le dépôt `pdfcheck`, puis **Begin setup**.
 
@@ -114,6 +130,14 @@ Pour relancer après une modification de variable : onglet **Deployments**, menu
    curl -s https://pdfcheck.pages.dev/sitemap.xml | head                     # URL en https://pdfcheck.pages.dev
    curl -sI https://pdfcheck.pages.dev/page-inexistante | head -1            # HTTP/2 404
    curl -sI https://pdfcheck.pages.dev/opengraph-image | grep -i content-type # image/png
+   ```
+
+4. Suite de bout en bout complète contre le site publié, depuis un clone du dépôt après `pnpm install` (aucun
+   build local ; la première fois, installez le navigateur de test avec
+   `pnpm exec playwright install chromium`) :
+
+   ```bash
+   E2E_BASE_URL=https://pdfcheck.pages.dev pnpm test:e2e
    ```
 
 ## Étape 6 — Référencement

@@ -51,6 +51,7 @@ pnpm typecheck    # next typegen (next-env.d.ts et types des routes, absents d'u
 pnpm test         # assets puis vitest run (unitaires, intégration PDF.js, rapport PDF, confidentialité,
                   # schéma Supabase sur PGlite)
 pnpm test:e2e     # playwright test --trace off (nécessite pnpm build au préalable)
+E2E_BASE_URL=https://pdfcheck.pages.dev pnpm test:e2e   # même suite contre le site publié, sans build
 pnpm check        # lint + typecheck + test + build
 ```
 
@@ -189,7 +190,8 @@ Stratégie, maillage, données structurées et checklist Search Console : `docs/
 
 ## Déploiement
 
-- Cible : Cloudflare Pages, offre gratuite, guide pas à pas dans `docs/DEPLOIEMENT-CLOUDFLARE.md`.
+- Cible : Cloudflare Pages, offre gratuite, guide pas à pas dans `docs/DEPLOIEMENT-CLOUDFLARE.md`. Production :
+  <https://pdfcheck.pages.dev>, redéployée à chaque push sur `main`.
 - Commande de build `pnpm build`, dossier `out`. Versions : Node `.nvmrc` (22.23.5), pnpm `packageManager`.
 - Les en-têtes (CSP, cache, type de `/opengraph-image`) viennent de `public/_headers`, appliqué par Pages
   et par `scripts/serve-out.mjs`. Vérification locale possible avec `npx wrangler@4.164.0 pages dev out`.
